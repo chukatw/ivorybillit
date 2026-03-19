@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ivory Bill IT Services | Veteran-Owned IT, Smart Tech & Handyman Solutions</title>
+  <meta name="description" content="Veteran-owned IT services company serving businesses and homes with website setup, Raspberry Pi projects, small business tech support, network security, automation, camera systems, POS support, and handyman services." />
+  <meta name="keywords" content="Ivory Bill IT Services, veteran owned IT company, Bucks County IT services, small business tech support, Raspberry Pi setup, network security, website development, handyman tech installation, camera system setup, restaurant technology support" />
+  <meta name="author" content="Ivory Bill IT Services" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="Ivory Bill IT Services | Veteran-Owned Tech & Handyman Solutions" />
+  <meta property="og:description" content="Modern IT support, websites, smart tech projects, automation, security, and handyman services for businesses and homeowners." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://example.com" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=80" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Ivory Bill IT Services" />
+  <meta name="twitter:description" content="Veteran-owned IT, web, automation, security, and handyman solutions." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Ivory Bill IT Services",
+    "image": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=80",
+    "description": "Veteran-owned IT services company offering websites, small business technology support, Raspberry Pi projects, automation, networking, security, and handyman installation services.",
+    "url": "https://example.com",
+    "telephone": "+1-267-555-0100",
+    "email": "hello@ivorybillit.com",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Bucks County",
+      "addressRegion": "PA",
+      "addressCountry": "US"
+    },
+    "areaServed": ["Bucks County, PA", "Montgomery County, PA", "Philadelphia, PA"],
+    "sameAs": [
+      "https://www.facebook.com/",
+      "https://www.instagram.com/"
+    ],
+    "keywords": "IT services, veteran-owned, web design, Raspberry Pi, networking, camera systems, POS setup, handyman tech installation"
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #08111f;
+      --panel: rgba(12, 24, 43, 0.84);
+      --panel-2: rgba(255, 255, 255, 0.06);
+      --text: #eef4ff;
+      --muted: #b8c7e6;
+      --line: rgba(255,255,255,0.12);
+      --accent: #66b2ff;
+      --accent-2: #8df0cc;
+      --shadow: 0 20px 60px rgba(0,0,0,0.35);
+      --radius: 22px;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(102,178,255,0.18), transparent 28%),
+        radial-gradient(circle at 85% 12%, rgba(141,240,204,0.14), transparent 26%),
+        linear-gradient(180deg, #07101d 0%, #0d1730 50%, #07101d 100%);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    .container { width: min(92%, var(--max)); margin: 0 auto; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      background: rgba(7, 16, 29, 0.72);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 16px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #04111f;
+      font-weight: 800;
+      box-shadow: var(--shadow);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .btn, .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border-radius: 999px;
+      padding: 14px 22px;
+      font-weight: 700;
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+
+    .btn {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #06111b;
+      box-shadow: var(--shadow);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+    }
+
+    .btn:hover, .btn-outline:hover { transform: translateY(-2px); }
+
+    .hero {
+      padding: 72px 0 42px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.05);
+      color: var(--accent-2);
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 5vw, 4.6rem);
+      line-height: 1.02;
+      margin: 0 0 18px;
+      letter-spacing: -0.04em;
+    }
+
+    .lead {
+      font-size: 1.08rem;
+      color: var(--muted);
+      max-width: 720px;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .hero-points {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 14px;
+      margin-top: 26px;
+    }
+
+    .point {
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px;
+    }
+
+    .point strong { display: block; font-size: 1.1rem; margin-bottom: 6px; }
+    .point span { color: var(--muted); font-size: 0.95rem; }
+
+    .hero-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-chip {
+      display: inline-block;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(102,178,255,0.16);
+      color: #cde6ff;
+      font-size: 0.84rem;
+      margin: 0 8px 8px 0;
+      border: 1px solid rgba(102,178,255,0.18);
+    }
+
+    .section {
+      padding: 42px 0;
+    }
+
+    .section-title {
+      font-size: clamp(1.7rem, 3.2vw, 2.6rem);
+      margin: 0 0 12px;
+      letter-spacing: -0.03em;
+    }
+
+    .section-copy {
+      color: var(--muted);
+      max-width: 760px;
+      margin: 0 0 28px;
+    }
+
+    .services-grid, .value-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h3 { margin: 0 0 10px; font-size: 1.15rem; }
+    .card p { color: var(--muted); margin: 0; }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .contact-wrap {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 20px;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .contact-item {
+      padding: 15px 16px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(255,255,255,0.03);
+    }
+
+    .contact-item small {
+      color: var(--muted);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    form {
+      display: grid;
+      gap: 14px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.12);
+      padding: 14px 16px;
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+      font: inherit;
+      outline: none;
+    }
+
+    textarea { min-height: 150px; resize: vertical; }
+    input::placeholder, textarea::placeholder { color: #9cb0d6; }
+
+    .socials {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    .social-link {
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      padding: 11px 16px;
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .cta-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      padding: 26px;
+      border-radius: 26px;
+      background: linear-gradient(135deg, rgba(102,178,255,0.16), rgba(141,240,204,0.12));
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+
+    footer {
+      padding: 28px 0 42px;
+      color: var(--muted);
+    }
+
+    .footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 20px;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .contact-wrap,
+      .split,
+      .services-grid,
+      .value-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-points { grid-template-columns: 1fr; }
+      .cta-box { flex-direction: column; align-items: flex-start; }
+    }
+
+    @media (max-width: 720px) {
+      .nav { flex-direction: column; align-items: flex-start; }
+      .form-grid { grid-template-columns: 1fr; }
+      h1 { font-size: 2.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="Ivory Bill IT Services home">
+        <span class="brand-badge">IB</span>
+        <span>Ivory Bill IT Services</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#services">Services</a>
+        <a href="#why-us">Why Us</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+        <a class="btn-outline" href="tel:+12675550100">Call Now</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Veteran-Owned • Modern IT, Smart Tech & Handyman Solutions</div>
+          <h1>Tech projects, business support, and hands-on installs — all in one place.</h1>
+          <p class="lead">
+            Ivory Bill IT Services helps homes, restaurants, and small businesses with websites, networking,
+            Raspberry Pi builds, camera systems, automation, device setup, troubleshooting, and handyman-style
+            installation work that gets the job finished properly.
+          </p>
+          <div class="hero-actions">
+            <a class="btn" href="#contact">Request a Quote</a>
+            <a class="btn-outline" href="#services">Explore Services</a>
+          </div>
+          <div class="hero-points">
+            <div class="point">
+              <strong>Veteran-Owned</strong>
+              <span>Reliable service, professionalism, and mission-first execution.</span>
+            </div>
+            <div class="point">
+              <strong>Small Business Focused</strong>
+              <span>Built for restaurants, local businesses, home offices, and creators.</span>
+            </div>
+            <div class="point">
+              <strong>Practical Solutions</strong>
+              <span>From website launches to cable runs and smart tech installs.</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Company highlights">
+          <h2 style="margin-top:0; font-size:1.45rem;">What we help with</h2>
+          <p style="color: var(--muted); margin-top: 0;">A modern service company built around the real-world projects businesses and homeowners actually need.</p>
+          <div>
+            <span class="card-chip">Website Setup</span>
+            <span class="card-chip">SEO Basics</span>
+            <span class="card-chip">Wi-Fi & Networking</span>
+            <span class="card-chip">Raspberry Pi Projects</span>
+            <span class="card-chip">Security Cameras</span>
+            <span class="card-chip">POS & Printer Support</span>
+            <span class="card-chip">Smart Home / Office</span>
+            <span class="card-chip">Automation</span>
+            <span class="card-chip">Handyman Installs</span>
+          </div>
+          <div style="margin-top:20px; padding-top:18px; border-top:1px solid var(--line);">
+            <strong>Service Area</strong>
+            <p style="margin:8px 0 0; color: var(--muted);">Bucks County, Montgomery County, Philadelphia area, and nearby communities.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <h2 class="section-title">Services built around modern business and real-world tech needs</h2>
+        <p class="section-copy">
+          Whether you need a clean online presence, better network performance, a custom Raspberry Pi project,
+          or hands-on installation support, Ivory Bill IT Services brings practical help without the corporate hassle.
+        </p>
+        <div class="services-grid">
+          <article class="card">
+            <h3>Websites & Landing Pages</h3>
+            <p>Modern business websites, landing pages, local-service pages, contact forms, and foundational SEO setup to help customers find you.</p>
+          </article>
+          <article class="card">
+            <h3>Small Business IT Support</h3>
+            <p>Device setup, printer troubleshooting, POS support, shared folders, backups, account setup, and tech cleanup for daily operations.</p>
+          </article>
+          <article class="card">
+            <h3>Networking & Wi-Fi</h3>
+            <p>Router setup, access points, Wi-Fi improvements, secure guest networks, cable management, and performance troubleshooting.</p>
+          </article>
+          <article class="card">
+            <h3>Raspberry Pi & Custom Builds</h3>
+            <p>Purpose-built systems for monitoring, dashboards, self-hosted apps, automation, digital signage, kiosks, and unique prototype ideas.</p>
+          </article>
+          <article class="card">
+            <h3>Security & Smart Tech</h3>
+            <p>Camera systems, remote access tools, smart displays, mobile-friendly monitoring, and secure tech setups for home or business.</p>
+          </article>
+          <article class="card">
+            <h3>Handyman + Tech Installation</h3>
+            <p>TV mounting, monitor installs, wire concealment, device mounting, smart device placement, and on-site setup that looks clean and works well.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="why-us">
+      <div class="container split">
+        <div class="card">
+          <h2 class="section-title" style="font-size:1.9rem; margin-top:0;">Why choose Ivory Bill IT Services?</h2>
+          <p class="section-copy" style="margin-bottom:0;">
+            We combine hands-on technical work with business-minded execution. That means solutions that not only function,
+            but also make sense for your workflow, customer experience, and budget.
+          </p>
+        </div>
+        <div class="value-grid">
+          <div class="card">
+            <h3>Veteran-Owned Discipline</h3>
+            <p>Dependable communication, attention to detail, and follow-through from start to finish.</p>
+          </div>
+          <div class="card">
+            <h3>One Partner, Many Solutions</h3>
+            <p>IT support, web work, self-hosted projects, installs, and troubleshooting under one brand.</p>
+          </div>
+          <div class="card">
+            <h3>Built for Local Businesses</h3>
+            <p>Especially strong fit for restaurants, small offices, startups, and service-based companies.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="container">
+        <h2 class="section-title">Project specialties</h2>
+        <p class="section-copy">
+          This company is designed to showcase the type of work that blends technology, operations, and hands-on execution.
+        </p>
+        <div class="services-grid">
+          <article class="card">
+            <h3>Restaurant Technology</h3>
+            <p>Order workflows, printer integrations, back-office organization, Wi-Fi improvements, and customer-facing web experiences.</p>
+          </article>
+          <article class="card">
+            <h3>Self-Hosted Web Apps</h3>
+            <p>Apps and dashboards hosted on local hardware or low-cost servers for businesses that want more control and lower overhead.</p>
+          </article>
+          <article class="card">
+            <h3>Home & Office Setups</h3>
+            <p>Smart office layouts, cable cleanup, productivity stations, camera placement, and connected-device rollouts.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cta-box">
+          <div>
+            <h2 style="margin:0 0 8px;">Need help with a tech project, installation, or business setup?</h2>
+            <p style="margin:0; color: var(--muted);">Let’s build something practical, modern, and built to last.</p>
+          </div>
+          <a class="btn" href="#contact">Start Your Project</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container contact-wrap">
+        <div class="card">
+          <h2 class="section-title" style="font-size:1.95rem; margin-top:0;">Contact Ivory Bill IT Services</h2>
+          <p class="section-copy">
+            Tell us what you need — website help, network setup, smart tech, Raspberry Pi work, troubleshooting, or handyman support.
+          </p>
+          <div class="contact-list">
+            <div class="contact-item">
+              <small>Call</small>
+              <a href="tel:+12675550100">(267) 555-0100</a>
+            </div>
+            <div class="contact-item">
+              <small>Email</small>
+              <a href="mailto:hello@ivorybillit.com">hello@ivorybillit.com</a>
+            </div>
+            <div class="contact-item">
+              <small>Service Area</small>
+              Bucks County, PA and surrounding areas
+            </div>
+          </div>
+          <div class="socials" aria-label="Social media links">
+            <a class="social-link" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">Facebook</a>
+            <a class="social-link" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 style="margin-top:0; font-size:1.45rem;">Send a project request</h2>
+          <p style="color: var(--muted); margin-top:0;">This form is wired to open the visitor’s email app so inquiries can be sent right away.</p>
+          <form id="contactForm">
+            <div class="form-grid">
+              <input type="text" id="name" name="name" placeholder="Full name" required>
+              <input type="email" id="email" name="email" placeholder="Email address" required>
+            </div>
+            <div class="form-grid">
+              <input type="tel" id="phone" name="phone" placeholder="Phone number">
+              <select id="service" name="service" required>
+                <option value="">Select a service</option>
+                <option>Website / Landing Page</option>
+                <option>Small Business IT Support</option>
+                <option>Networking / Wi-Fi</option>
+                <option>Raspberry Pi / Custom Project</option>
+                <option>Security / Smart Tech</option>
+                <option>Handyman + Tech Install</option>
+              </select>
+            </div>
+            <textarea id="message" name="message" placeholder="Tell us about your project, issue, or installation needs" required></textarea>
+            <button class="btn" type="submit">Send Inquiry</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div>© <span id="year"></span> Ivory Bill IT Services. Veteran-owned business.</div>
+      <div>Built for modern service businesses, local SEO, and customer conversion.</div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    document.getElementById('contactForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const service = document.getElementById('service').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      const subject = encodeURIComponent(`Project Request from ${name} - ${service}`);
+      const body = encodeURIComponent(
+        `Name: ${name}\nEmail: ${email}\nPhone: ${phone}\nService: ${service}\n\nProject Details:\n${message}`
+      );
+
+      window.location.href = `mailto:hello@ivorybillit.com?subject=${subject}&body=${body}`;
+    });
+  </script>
+</body>
+</html>
